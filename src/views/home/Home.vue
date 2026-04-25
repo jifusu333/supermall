@@ -1,6 +1,12 @@
 <template>
   <div id="home">
     <nav-bar class="nav-bar"><div slot="center">购物街</div></nav-bar>
+    <div class="search-bar">
+      <div class="search-input">
+        <input type="text" v-model="searchText" placeholder="搜索商品" @keyup.enter="search">
+        <button @click="search">搜索</button>
+      </div>
+    </div>
     <tab-control v-show="isTabFixed" class="fixed" @itemClick="tabClick"
                  :titles="['流行', '新款', '精选']"></tab-control>
     <scroll class="content"
@@ -52,8 +58,8 @@
       GoodsList,
     },
     data() {
-		  return {
-		    banners: [],
+	  return {
+	    banners: [],
         recommends: [],
         goodsList: {
           'pop': {page: 1, list: []},
@@ -63,7 +69,8 @@
         currentType: POP,
         isTabFixed: false,
         tabOffsetTop: 0,
-        showBackTop: false
+        showBackTop: false,
+        searchText: ''
       }
     },
     computed: {
@@ -139,6 +146,18 @@
 
           this.$refs.scroll.finishPullUp()
         })
+      },
+      search() {
+        if (this.searchText.trim()) {
+          // 简单的搜索逻辑，实际项目中可能需要调用API
+          const searchText = this.searchText.toLowerCase()
+          const filteredGoods = this.goodsList[this.currentType].list.filter(item => {
+            return item.name.toLowerCase().includes(searchText)
+          })
+          // 这里可以根据实际需求处理搜索结果
+          console.log('搜索结果:', filteredGoods)
+          alert(`搜索到 ${filteredGoods.length} 个商品`)
+        }
       }
     }
   }
@@ -146,34 +165,7 @@
 
 
 
-  function isMob() {
 
-        var ua = navigator.userAgent;
-
-        var ipad = ua.match(/(iPad).*OS\s([\d_]+)/),
-
-        isIphone =!ipad && ua.match(/(iPhone\sOS)\s([\d_]+)/),
-
-        isAndroid = ua.match(/(Android)\s+([\d.]+)/),
-
-        isMobile = isIphone || isAndroid;
-
-  //判断
-
-      if(isMobile){
-      function fresh(){  
-          if(location.href.indexOf("?reload=true")<0){
-              location.href+="?reload=true"; 
-          }  
-      }  
-      setTimeout(fresh,200);
-    }else{
-      alert('请切换至手机端，重新打开');
-      setTimeout(isMob,1000);
-    }
-  }
-
-  isMob();
 
 
 
@@ -193,7 +185,7 @@
 
   .content {
     position: absolute;
-    top: 44px;
+    top: 90px;
     bottom: 49px;
     left: 0;
     right: 0;
@@ -201,7 +193,7 @@
 
   .fixed {
     position: fixed;
-    top: 44px;
+    top: 90px;
     left: 0;
     right: 0;
   }
@@ -210,5 +202,37 @@
     position: fixed;
     right: 10px;
     bottom: 60px;
+  }
+
+  .search-bar {
+    padding: 10px;
+    background-color: #f5f5f5;
+  }
+
+  .search-input {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 0 15px;
+    height: 36px;
+  }
+
+  .search-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+  }
+
+  .search-input button {
+    background-color: var(--color-tint);
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    padding: 5px 15px;
+    margin-left: 10px;
+    font-size: 14px;
+    cursor: pointer;
   }
 </style>
