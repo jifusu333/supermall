@@ -11,7 +11,14 @@
       <div class="item-desc">商品描述: {{itemInfo.desc}}</div>
       <div class="info-bottom">
         <div class="item-price left">¥{{itemInfo.newPrice}}</div>
-        <div class="item-count right">x{{itemInfo.count}}</div>
+        <div class="item-actions right">
+          <div class="item-count">
+            <button class="count-btn" @click="decreaseCount" :disabled="itemInfo.count <= 1">-</button>
+            <span class="count">{{itemInfo.count}}</span>
+            <button class="count-btn" @click="increaseCount">+</button>
+          </div>
+          <button class="delete-btn" @click="deleteItem">删除</button>
+        </div>
       </div>
     </div>
   </div>
@@ -31,6 +38,19 @@
     methods: {
       checkedChange: function () {
         this.itemInfo.checked = !this.itemInfo.checked;
+      },
+      increaseCount() {
+        this.$store.commit('increaseCount', this.itemInfo.iid)
+      },
+      decreaseCount() {
+        if (this.itemInfo.count > 1) {
+          this.$store.commit('decreaseCount', this.itemInfo.iid)
+        }
+      },
+      deleteItem() {
+        if (confirm('确定要删除这个商品吗？')) {
+          this.$store.commit('deleteCart', this.itemInfo.iid)
+        }
       }
     }
   }
@@ -94,5 +114,50 @@
 
   .info-bottom .item-price {
     color: orangered;
+  }
+
+  .item-count {
+    display: flex;
+    align-items: center;
+  }
+
+  .count-btn {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 4px;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .count-btn:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+  }
+
+  .count {
+    margin: 0 10px;
+    min-width: 20px;
+    text-align: center;
+  }
+
+  .item-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .delete-btn {
+    margin-left: 15px;
+    background-color: #ff4444;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
   }
 </style>

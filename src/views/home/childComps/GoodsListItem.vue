@@ -5,6 +5,7 @@
       <p>{{goods.title}}</p>
       <span class="price">¥{{goods.price}}</span>
       <span class="collect">{{goods.cfav}}</span>
+      <button class="add-cart" @click.stop="addToCart">加入购物车</button>
     </div>
   </div>
 </template>
@@ -28,6 +29,10 @@
 
         // 2.跳转到详情页面
         this.$router.push({path: '/detail', query: {iid}})
+      },
+      addToCart() {
+        this.$store.commit('addCart', this.goods)
+        alert('已添加到购物车')
       }
     },
     computed: {
@@ -81,5 +86,18 @@
     width: 14px;
     height: 14px;
     background: url("~assets/img/common/collect.svg") 0 0/14px 14px;
+  }
+
+  .add-cart {
+    position: absolute;
+    right: 10px;
+    bottom: 5px;
+    background-color: var(--color-tint);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 12px;
+    cursor: pointer;
   }
 </style>

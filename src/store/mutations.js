@@ -12,6 +12,24 @@ const mutations = {
       info.checked = true
       state.cartList.push(info)
     }
+  },
+  increaseCount(state, iid) {
+    const item = state.cartList.find(item => item.iid === iid)
+    if (item) {
+      item.count += 1
+    }
+  },
+  decreaseCount(state, iid) {
+    const item = state.cartList.find(item => item.iid === iid)
+    if (item && item.count > 1) {
+      item.count -= 1
+    }
+  },
+  deleteCart(state, iid) {
+    const index = state.cartList.findIndex(item => item.iid === iid)
+    if (index !== -1) {
+      state.cartList.splice(index, 1)
+    }
   }
 }
 
