@@ -3,7 +3,7 @@
     <CheckButton class="select-all" @checkBtnClick="checkBtnClick" v-model="isSelectAll"></CheckButton>
     <span>全选</span>
     <span class="total-price">合计: ¥{{totalPrice}}</span>
-    <span class="buy-product">去计算({{$store.getters.cartCount}})</span>
+    <button class="buy-product" @click="goToCheckout">去结算({{checkedCount}})</button>
   </div>
 </template>
 
@@ -24,6 +24,9 @@
           return preValue + item.count * item.newPrice
         }, 0).toFixed(2)
       },
+      checkedCount() {
+        return this.$store.getters.cartList.filter(item => item.checked).reduce((pre, item) => pre + item.count, 0)
+      },
       isSelectAll: function () {
         return this.$store.getters.cartList.find(item => item.checked === false) === undefined;
       }
@@ -43,6 +46,15 @@
             item.checked = false;
           });
         }
+      },
+      goToCheckout() {
+        if (this.checkedCount === 0) {
+          alert('请选择要结算的商品')
+          return
+        }
+        alert(`共计 ${this.checkedCount} 件商品，总价 ¥${this.totalPrice}\n感谢您的购买！`)
+        this.$store.state.cartList = this.$store.state.cartList.filter(item => !item.checked)
+        alert('已移除已结算的商品')
       }
     }
 	}
@@ -80,10 +92,17 @@
   .bottom-menu .buy-product {
     background-color: orangered;
     color: #fff;
+    border: none;
     width: 100px;
     height: 44px;
     text-align: center;
     line-height: 44px;
     float: right;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .bottom-menu .buy-product:hover {
+    background-color: #ff4400;
   }
 </style>
